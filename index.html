@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ọba's Table — Nigerian Restaurant</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ochre: #C4862B;
+    --deep-red: #8B1A1A;
+    --forest: #1E3A1E;
+    --cream: #FAF3E3;
+    --dark: #0F0D0A;
+    --warm-white: #FFF8EE;
+    --gold: #E6A817;
+    --light-ochre: #F5D49A;
+    --text-muted: #7A6A55;
+    --card-bg: #FFFFFF;
+    --section-alt: #FFF4E0;
+    --border: rgba(196, 134, 43, 0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--forest);
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(196,134,43,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 100%, rgba(139,26,26,0.4) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(230,168,23,0.2) 0%, transparent 60%);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4862B' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(196,134,43,0.2);
+    border: 1px solid rgba(196,134,43,0.5);
+    color: var(--light-ochre);
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 900;
+    color: var(--warm-white);
+    line-height: 1.0;
+    margin-bottom: 0.3rem;
+    animation: fadeDown 0.9s 0.1s ease both;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--light-ochre);
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    animation: fadeDown 1s 0.2s ease both;
+  }
+
+  .hero-details {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    animation: fadeDown 1.1s 0.3s ease both;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(250,243,227,0.75);
+    font-size: 0.85rem;
+  }
+
+  .hero-detail i { color: var(--gold); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(250,243,227,0.5);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  /* NAV */
+  .menu-nav {
+    background: var(--dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    padding: 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .menu-nav::-webkit-scrollbar { display: none; }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-width: max-content;
+    padding: 0 1rem;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 1rem 1.3rem;
+    color: rgba(250,243,227,0.6);
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .nav-item:hover, .nav-item.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .nav-item i { width: 14px; height: 14px; }
+
+  /* SECTIONS */
+  .section {
+    padding: 4rem 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-alt {
+    background: var(--section-alt);
+  }
+
+  .section-alt .section {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ochre);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-label::before, .section-label::after {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--ochre);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.1;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--ochre);
+  }
+
+  /* MENU GRID */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .menu-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(196,134,43,0.15);
+  }
+
+  .card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    background: linear-gradient(135deg, #C4862B33, #8B1A1A22);
+  }
+
+  .card-img-placeholder {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: linear-gradient(135deg, #C4862B22, #1E3A1E11);
+  }
+
+  .card-body {
+    padding: 1.2rem 1.4rem 1.4rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.2;
+    flex: 1;
+  }
+
+  .card-price {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ochre);
+    white-space: nowrap;
+  }
+
+  .card-desc {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 0.8rem;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .tag-spicy { background: #FFE8E8; color: #CC2222; }
+  .tag-popular { background: #FFF3CC; color: #996600; }
+  .tag-vegan { background: #E8F5E8; color: #1E6B1E; }
+  .tag-new { background: #E8F0FF; color: #2244BB; }
+  .tag-cocktail { background: #F0E8FF; color: #6622AA; }
+  .tag-mocktail { background: #E8FFF3; color: #118855; }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0 2.5rem;
+    color: var(--ochre);
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* COCKTAILS layout */
+  .drinks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .drink-card {
+    background: var(--dark);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(196,134,43,0.3);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .drink-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(196,134,43,0.25);
+  }
+
+  .drink-img-placeholder {
+    width: 100%;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+  }
+
+  .drink-body {
+    padding: 1rem 1.2rem 1.3rem;
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--warm-white);
+    margin-bottom: 0.35rem;
+  }
+
+  .drink-desc {
+    font-size: 0.78rem;
+    color: rgba(250,243,227,0.55);
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+  }
+
+  .drink-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drink-price {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 1rem;
+  }
+
+  /* SPECIALS banner */
+  .specials-banner {
+    background: var(--deep-red);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .specials-banner::before {
+    content: '✦';
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 8rem;
+    color: rgba(255,255,255,0.04);
+  }
+
+  .specials-content { flex: 1; min-width: 200px; }
+
+  .specials-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--warm-white);
+    margin-bottom: 0.4rem;
+  }
+
+  .specials-banner p {
+    color: rgba(250,243,227,0.7);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .specials-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(250,243,227,0.6);
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--warm-white);
+    margin-bottom: 0.5rem;
+  }
+
+  footer .footer-logo span { color: var(--gold); }
+
+  footer p { font-size: 0.85rem; margin-bottom: 0.3rem; }
+
+  footer .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  footer .footer-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(250,243,227,0.5);
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer .footer-link:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .drinks-grid { grid-template-columns: 1fr 1fr; }
+    .section { padding: 3rem 1rem; }
+  }
+
+  @media (max-width: 400px) {
+    .drinks-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Food image wrappers with Unsplash */
+  .food-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .drink-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i data-lucide="qr-code" style="width:14px;height:14px;"></i>
+      Scan & Dine
+    </div>
+    <h1>Ọba's <span>Table</span></h1>
+    <p class="hero-tagline">Authentic Nigerian Cuisine — Crafted with Love &amp; Tradition</p>
+    <div class="hero-details">
+      <span class="hero-detail"><i data-lucide="map-pin"></i> Victoria Island, Lagos</span>
+      <span class="hero-detail"><i data-lucide="clock"></i> Open: 11AM – 11PM</span>
+      <span class="hero-detail"><i data-lucide="phone"></i> +234 812 345 6789</span>
+      <span class="hero-detail"><i data-lucide="wifi"></i> Free Wi-Fi Available</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <i data-lucide="chevrons-down" style="width:18px;height:18px;"></i>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="menu-nav">
+  <div class="nav-inner">
+    <a href="#starters" class="nav-item active" onclick="setActive(this)">
+      <i data-lucide="soup"></i> Starters
+    </a>
+    <a href="#soups" class="nav-item" onclick="setActive(this)">
+      <i data-lucide="flame"></i> Soups & Stews
+    </a>
+    <a href="#mains" class="nav-item" onclick="setActive(this)">
+      <i data-lucide="utensils"></i> Main Dishes
+    </a>
+    <a href="#rice" class="nav-item" onclick="setActive(this)">
+      <i data-lucide="leaf"></i> Rice & Swallow
+    </a>
+    <a href="#grills" class="nav-item" onclick="setActive(this)">
+      <i data-lucide="flame-kindling"></i> Grills & BBQ
+    </a>
+    <a href="#cocktails" class="nav-item" onclick="setActive(this)">
+      <i data-lucide="wine"></i> Cocktails
+    </a>
+    <a href="#mocktails" class="nav-item" onclick="setActive(this)">
+      <i data-lucide="coffee"></i> Drinks
+    </a>
+  </div>
+</nav>
+
+<!-- SPECIALS -->
+<div style="background: var(--cream); padding: 2.5rem 1.5rem 0;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="specials-banner">
+      <div class="specials-content">
+        <h3>🎉 Today's Chef Special</h3>
+        <p>Ofe Akwu (Banga Soup) with Starch + fresh Tilapia + chilled palm wine — a true Delta experience, served fresh every day until stock lasts.</p>
+        <div style="display:flex;gap:0.6rem;margin-top:1rem;flex-wrap:wrap;">
+          <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Fan Favourite</span>
+          <span class="tag tag-spicy"><i data-lucide="flame" style="width:10px;height:10px;"></i> Medium Spice</span>
+        </div>
+      </div>
+      <div class="specials-price">₦6,500</div>
+    </div>
+  </div>
+</div>
+
+<!-- STARTERS -->
+<section id="starters">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-label">To Begin</div>
+      <h2 class="section-title">Starters & <em>Small Chops</em></h2>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <img class="food-img" src="https://images.unsplash.com/photo-1504544750208-dc0358e53323?w=500&q=80" alt="Puff Puff" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="card-img-placeholder" style="display:none;">🍩</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Puff Puff</div>
+            <div class="card-price">₦1,200</div>
+          </div>
+          <p class="card-desc">Airy, deep-fried dough balls lightly sweetened with nutmeg, served with spiced dipping sauce. Nigeria's beloved street snack, elevated.</p>
+          <div class="card-tags">
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Popular</span>
+            <span class="tag tag-vegan"><i data-lucide="leaf" style="width:10px;height:10px;"></i> Vegan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🥟</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Meat Pie</div>
+            <div class="card-price">₦1,500</div>
+          </div>
+          <p class="card-desc">Flaky, golden pastry filled with seasoned minced beef, potatoes, and carrots. Oven-baked to perfection. A Nigerian bakery classic.</p>
+          <div class="card-tags">
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Popular</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img class="food-img" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80" alt="Suya" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="card-img-placeholder" style="display:none;">🍢</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Suya Skewers</div>
+            <div class="card-price">₦2,800</div>
+          </div>
+          <p class="card-desc">Thinly-sliced beef rubbed with yaji spice blend (groundnut, ginger, paprika) and grilled over open flame. Served with sliced onions and tomato.</p>
+          <div class="card-tags">
+            <span class="tag tag-spicy"><i data-lucide="flame" style="width:10px;height:10px;"></i> Spicy</span>
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Popular</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🐟</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Peppered Gizzard</div>
+            <div class="card-price">₦2,200</div>
+          </div>
+          <p class="card-desc">Tender chicken gizzard stir-fried with habanero peppers, garlic, and green bell pepper in a smoky sauce. A bar-side favourite.</p>
+          <div class="card-tags">
+            <span class="tag tag-spicy"><i data-lucide="flame" style="width:10px;height:10px;"></i> Hot</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🫘</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Akara (Bean Cakes)</div>
+            <div class="card-price">₦1,000</div>
+          </div>
+          <p class="card-desc">Crispy fried bean fritters made from blended black-eyed peas, onions, and chili. Light, golden, and utterly addictive.</p>
+          <div class="card-tags">
+            <span class="tag tag-vegan"><i data-lucide="leaf" style="width:10px;height:10px;"></i> Vegan</span>
+            <span class="tag tag-new"><i data-lucide="sparkles" style="width:10px;height:10px;"></i> New</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🦑</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Peppered Snail</div>
+            <div class="card-price">₦3,500</div>
+          </div>
+          <p class="card-desc">Slowly braised giant African land snails in a rich blend of scotch bonnet, tomatoes, and traditional seasoning. A delicacy worth every naira.</p>
+          <div class="card-tags">
+            <span class="tag tag-spicy"><i data-lucide="flame" style="width:10px;height:10px;"></i> Spicy</span>
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Popular</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOUPS -->
+<div class="section-alt" id="soups">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-label">Deep & Rich</div>
+      <h2 class="section-title">Soups & <em>Stews</em></h2>
+    </div>
+    <div class="divider">✦</div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <img class="food-img" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500&q=80" alt="Egusi Soup" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="card-img-placeholder" style="display:none;">🥣</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Egusi Soup</div>
+            <div class="card-price">₦3,500</div>
+          </div>
+          <p class="card-desc">Thick, nutty melon seed soup cooked with leafy ugu (pumpkin leaves), crayfish, palm oil, and a choice of beef or fish. Served with swallow.</p>
+          <div class="card-tags">
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> No. 1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🍲</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Ofe Onugbu (Bitter Leaf Soup)</div>
+            <div class="card-price">₦3,800</div>
+          </div>
+          <p class="card-desc">An Igbo classic — bitter leaf washed and cooked with cocoyam thickener, assorted meats, stockfish, and dried crayfish in palm oil broth.</p>
+          <div class="card-tags">
+            <span class="tag tag-spicy"><i data-lucide="flame" style="width:10px;height:10px;"></i> Medium</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🫕</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Edikaikong Soup</div>
+            <div class="card-price">₦4,000</div>
+          </div>
+          <p class="card-desc">Calabar's pride — a nutritious duo of waterleaf and fluted pumpkin leaves simmered with palm oil, periwinkle, crayfish, and assorted meat.</p>
+          <div class="card-tags">
+            <span class="tag tag-new"><i data-lucide="sparkles" style="width:10px;height:10px;"></i> New</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🥘</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Banga Soup (Ofe Akwu)</div>
+            <div class="card-price">₦4,200</div>
+          </div>
+          <p class="card-desc">A Delta/Midwestern delicacy — palm nut cream soup slow-cooked with banga spices, catfish or tilapia, and traditional seasonings. Deeply aromatic.</p>
+          <div class="card-tags">
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Popular</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🍛</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Groundnut Soup</div>
+            <div class="card-price">₦3,600</div>
+          </div>
+          <p class="card-desc">Rich and creamy roasted groundnut (peanut) soup blended with tomatoes, habanero, and spices. Served with your choice of meat and swallow.</p>
+          <div class="card-tags">
+            <span class="tag tag-spicy"><i data-lucide="flame" style="width:10px;height:10px;"></i> Spicy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🍵</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Miyan Kuka (Hausa)</div>
+            <div class="card-price">₦3,200</div>
+          </div>
+          <p class="card-desc">Northern Nigeria's signature baobab leaf soup with dried meat, dawadawa, and spices. Earthy, mildly slimy in the best way — pair with tuwo shinkafa.</p>
+          <div class="card-tags">
+            <span class="tag tag-new"><i data-lucide="sparkles" style="width:10px;height:10px;"></i> New</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MAINS -->
+<section id="mains">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-label">Heart & Soul</div>
+      <h2 class="section-title">Main <em>Dishes</em></h2>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <img class="food-img" src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500&q=80" alt="Fried Chicken" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="card-img-placeholder" style="display:none;">🍗</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Nigerian Pepper Chicken</div>
+            <div class="card-price">₦4,500</div>
+          </div>
+          <p class="card-desc">Whole chicken seasoned with suya spice, ginger, garlic, and scotch bonnet, then oven-roasted till the skin crisps. Served with coleslaw.</p>
+          <div class="card-tags">
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Popular</span>
+            <span class="tag tag-spicy"><i data-lucide="flame" style="width:10px;height:10px;"></i> Hot</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🐄</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Oxtail Stew</div>
+            <div class="card-price">₦6,500</div>
+          </div>
+          <p class="card-desc">Slow-cooked oxtail braised in a rich tomato-based stew with aromatic Nigerian spices until fall-off-the-bone tender. A weekend showstopper.</p>
+          <div class="card-tags">
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Chef's Pick</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🐟</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Grilled Catfish (Catfish Pepper Soup)</div>
+            <div class="card-price">₦5,200</div>
+          </div>
+          <p class="card-desc">Whole catfish simmered in a fiery, aromatic broth of traditional pepper soup spices, utazi leaf, and fresh peppers. Best at midnight, truly.</p>
+          <div class="card-tags">
+            <span class="tag tag-spicy"><i data-lucide="flame" style="width:10px;height:10px;"></i> Very Hot</span>
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Popular</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🥩</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Assorted Meat Platter</div>
+            <div class="card-price">₦7,500</div>
+          </div>
+          <p class="card-desc">A generous platter of beef, goat, tripe, and ponmo (cowskin) stewed in tomato-pepper sauce. Comes with plantain chips and onion rings.</p>
+          <div class="card-tags">
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Crowd Pleaser</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RICE & SWALLOW -->
+<div class="section-alt" id="rice">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-label">Staples</div>
+      <h2 class="section-title">Rice, Swallow <em>& More</em></h2>
+    </div>
+    <div class="divider">✦</div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <img class="food-img" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500&q=80" alt="Jollof Rice" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="card-img-placeholder" style="display:none;">🍚</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Party Jollof Rice</div>
+            <div class="card-price">₦3,000</div>
+          </div>
+          <p class="card-desc">The legendary Nigerian party jollof — cooked in a wood-fire pot with tomato base, scotch bonnet, bay leaves, and butter. Served with fried chicken & coleslaw.</p>
+          <div class="card-tags">
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> No. 1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🫙</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Ofada Rice & Stew</div>
+            <div class="card-price">₦3,500</div>
+          </div>
+          <p class="card-desc">Aromatic local ofada rice served with the iconic green pepper stew (ayamase) cooked with bleached palm oil, assorted meat, and locust beans.</p>
+          <div class="card-tags">
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Classic</span>
+            <span class="tag tag-spicy"><i data-lucide="flame" style="width:10px;height:10px;"></i> Medium</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🌽</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Amala & Ewedu</div>
+            <div class="card-price">₦2,800</div>
+          </div>
+          <p class="card-desc">Smooth, dark yam flour swallow served with silky ewedu (jute leaves) soup and a ladleful of rich gbegiri (bean soup). A Lagos street-food icon.</p>
+          <div class="card-tags">
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Popular</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🍠</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Pounded Yam</div>
+            <div class="card-price">₦2,500</div>
+          </div>
+          <p class="card-desc">Freshly pounded white yam — smooth, stretchy, and pillowy. Served with your choice of soup from our soup menu. Comfort in a bowl.</p>
+          <div class="card-tags">
+            <span class="tag tag-vegan"><i data-lucide="leaf" style="width:10px;height:10px;"></i> Vegan option</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🌿</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Fried Plantain (Dodo)</div>
+            <div class="card-price">₦1,200</div>
+          </div>
+          <p class="card-desc">Sweet, ripe plantain sliced and fried golden. Crispy outside, caramelised and soft inside. A side dish that always steals the show.</p>
+          <div class="card-tags">
+            <span class="tag tag-vegan"><i data-lucide="leaf" style="width:10px;height:10px;"></i> Vegan</span>
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Popular</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🫘</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Moi Moi</div>
+            <div class="card-price">₦1,500</div>
+          </div>
+          <p class="card-desc">Steamed bean pudding blended with onions, peppers, crayfish, and eggs. Soft, savoury, and deeply satisfying as a side or on its own.</p>
+          <div class="card-tags">
+            <span class="tag tag-vegan"><i data-lucide="leaf" style="width:10px;height:10px;"></i> Can be vegan</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- GRILLS -->
+<section id="grills">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-label">Fire & Smoke</div>
+      <h2 class="section-title">Grills & <em>BBQ</em></h2>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <img class="food-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80" alt="BBQ Ribs" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="card-img-placeholder" style="display:none;">🍖</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Nigerian BBQ Ribs</div>
+            <div class="card-price">₦8,500</div>
+          </div>
+          <p class="card-desc">Half rack of pork ribs marinated overnight in suya-spiced BBQ sauce, slow-grilled until glazed and smoky. Served with grilled corn and coleslaw.</p>
+          <div class="card-tags">
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Best Seller</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🦐</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Grilled Tiger Prawns</div>
+            <div class="card-price">₦7,200</div>
+          </div>
+          <p class="card-desc">Jumbo prawns butterflied and grilled with garlic butter, chili, and fresh herbs. Served sizzling with crusty bread and a zesty mango dip.</p>
+          <div class="card-tags">
+            <span class="tag tag-new"><i data-lucide="sparkles" style="width:10px;height:10px;"></i> New</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img-placeholder">🐐</div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">Asun (Peppered Goat)</div>
+            <div class="card-price">₦5,500</div>
+          </div>
+          <p class="card-desc">Smoky grilled goat meat tossed in a fiery stir-fry of green and red peppers, onions, and seasoning. Crispy edges, juicy centre. Simply iconic.</p>
+          <div class="card-tags">
+            <span class="tag tag-spicy"><i data-lucide="flame" style="width:10px;height:10px;"></i> Spicy</span>
+            <span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Popular</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COCKTAILS -->
+<div style="background: var(--dark); padding: 0.1px 0;" id="cocktails">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-label" style="color: var(--gold);">
+        <span style="background:var(--gold);height:1px;display:block;width:24px;"></span>
+        Spirits & Cocktails
+        <span style="background:var(--gold);height:1px;display:block;width:24px;"></span>
+      </div>
+      <h2 class="section-title" style="color: var(--warm-white);">Signature <em>Cocktails</em></h2>
+    </div>
+    <div class="drinks-grid">
+
+      <div class="drink-card">
+        <div class="drink-img-placeholder" style="background: linear-gradient(135deg, #7B2D00, #C4862B);">🌴</div>
+        <div class="drink-body">
+          <div class="drink-name">Lagos Sunset</div>
+          <p class="drink-desc">Nigerian rum, fresh mango juice, passion fruit, lime, ginger beer, and a touch of bitters. Served over crushed ice with a chilli-salt rim.</p>
+          <div class="drink-footer">
+            <div class="card-tags"><span class="tag tag-cocktail"><i data-lucide="wine" style="width:10px;height:10px;"></i> Cocktail</span></div>
+            <div class="drink-price">₦3,500</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drink-card">
+        <div class="drink-img-placeholder" style="background: linear-gradient(135deg, #1E3A1E, #4CAF50);">🌿</div>
+        <div class="drink-body">
+          <div class="drink-name">Zobo Margarita</div>
+          <p class="drink-desc">Tequila blanco shaken with house-made hibiscus (zobo) syrup, fresh lime, triple sec, and a pinch of clove. Strained into a chilled glass with a sugared rim.</p>
+          <div class="drink-footer">
+            <div class="card-tags"><span class="tag tag-cocktail"><i data-lucide="wine" style="width:10px;height:10px;"></i> Cocktail</span><span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Popular</span></div>
+            <div class="drink-price">₦4,000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drink-card">
+        <div class="drink-img-placeholder" style="background: linear-gradient(135deg, #5B1A00, #E67E22);">🔥</div>
+        <div class="drink-body">
+          <div class="drink-name">Pepper Dem Punch</div>
+          <p class="drink-desc">Spiced rum, pineapple juice, habanero syrup, coconut cream, and a squeeze of lime. Sweet, tropical, with a kick that sneaks up on you.</p>
+          <div class="drink-footer">
+            <div class="card-tags"><span class="tag tag-cocktail"><i data-lucide="wine" style="width:10px;height:10px;"></i> Cocktail</span><span class="tag tag-spicy"><i data-lucide="flame" style="width:10px;height:10px;"></i> Spicy</span></div>
+            <div class="drink-price">₦3,800</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drink-card">
+        <div class="drink-img-placeholder" style="background: linear-gradient(135deg, #1A1A4E, #4A0080);">✨</div>
+        <div class="drink-body">
+          <div class="drink-name">Abuja Night</div>
+          <p class="drink-desc">Gin, elderflower liqueur, fresh cucumber, mint, tonic water, and a splash of butterfly pea flower extract that shifts colour as you stir. Stunning.</p>
+          <div class="drink-footer">
+            <div class="card-tags"><span class="tag tag-cocktail"><i data-lucide="wine" style="width:10px;height:10px;"></i> Cocktail</span><span class="tag tag-new"><i data-lucide="sparkles" style="width:10px;height:10px;"></i> New</span></div>
+            <div class="drink-price">₦4,500</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drink-card">
+        <div class="drink-img-placeholder" style="background: linear-gradient(135deg, #8B1A1A, #C0392B);">🌶</div>
+        <div class="drink-body">
+          <div class="drink-name">Obi's Negroni</div>
+          <p class="drink-desc">A Nigerian twist on the classic — Campari, sweet vermouth, gin, and a dash of palm wine reduction. Stirred, not shaken. Garnished with dried uziza leaf.</p>
+          <div class="drink-footer">
+            <div class="card-tags"><span class="tag tag-cocktail"><i data-lucide="wine" style="width:10px;height:10px;"></i> Signature</span></div>
+            <div class="drink-price">₦4,200</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drink-card">
+        <div class="drink-img-placeholder" style="background: linear-gradient(135deg, #002B1A, #00704A);">🥂</div>
+        <div class="drink-body">
+          <div class="drink-name">Oguro Sour</div>
+          <p class="drink-desc">Palm wine (oguro), fresh lime juice, egg white, honey syrup, and a pinch of nutmeg. Creamy, frothy, and proudly Nigerian.</p>
+          <div class="drink-footer">
+            <div class="card-tags"><span class="tag tag-cocktail"><i data-lucide="wine" style="width:10px;height:10px;"></i> Cocktail</span><span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Popular</span></div>
+            <div class="drink-price">₦3,200</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MOCKTAILS & DRINKS -->
+<section id="mocktails">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-label">Non-Alcoholic</div>
+      <h2 class="section-title">Drinks & <em>Mocktails</em></h2>
+    </div>
+    <div class="drinks-grid">
+
+      <div class="drink-card" style="background: var(--card-bg); border-color: var(--border);">
+        <div class="drink-img-placeholder" style="background: linear-gradient(135deg, #FF4444, #CC0000);">🌺</div>
+        <div class="drink-body">
+          <div class="drink-name" style="color: var(--dark);">Zobo Delight</div>
+          <p class="drink-desc" style="color: var(--text-muted);">Chilled hibiscus water brewed with ginger, cloves, cinnamon, and a hint of pineapple. Sweet, tangy, and deeply refreshing. A Nigerian staple.</p>
+          <div class="drink-footer">
+            <div class="card-tags"><span class="tag tag-mocktail"><i data-lucide="coffee" style="width:10px;height:10px;"></i> Mocktail</span><span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Popular</span></div>
+            <div class="drink-price">₦1,200</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drink-card" style="background: var(--card-bg); border-color: var(--border);">
+        <div class="drink-img-placeholder" style="background: linear-gradient(135deg, #F5E642, #E8A000);">🌾</div>
+        <div class="drink-body">
+          <div class="drink-name" style="color: var(--dark);">Kunu Aya (Tiger Nut)</div>
+          <p class="drink-desc" style="color: var(--text-muted);">Chilled tiger nut milk blended with dates, coconut, and ginger. Thick, naturally sweet, and incredibly nourishing. A Northern Nigeria treasure.</p>
+          <div class="drink-footer">
+            <div class="card-tags"><span class="tag tag-mocktail"><i data-lucide="coffee" style="width:10px;height:10px;"></i> Mocktail</span><span class="tag tag-vegan"><i data-lucide="leaf" style="width:10px;height:10px;"></i> Vegan</span></div>
+            <div class="drink-price">₦1,500</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drink-card" style="background: var(--card-bg); border-color: var(--border);">
+        <div class="drink-img-placeholder" style="background: linear-gradient(135deg, #388E3C, #1B5E20);">🌿</div>
+        <div class="drink-body">
+          <div class="drink-name" style="color: var(--dark);">Tropical Omi (Water) Fizz</div>
+          <p class="drink-desc" style="color: var(--text-muted);">Sparkling water mixed with fresh mango, pineapple, mint, and a squeeze of lime. Light, bubbly, and perfect for the Lagos heat.</p>
+          <div class="drink-footer">
+            <div class="card-tags"><span class="tag tag-mocktail"><i data-lucide="coffee" style="width:10px;height:10px;"></i> Mocktail</span><span class="tag tag-new"><i data-lucide="sparkles" style="width:10px;height:10px;"></i> New</span></div>
+            <div class="drink-price">₦1,800</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drink-card" style="background: var(--card-bg); border-color: var(--border);">
+        <div class="drink-img-placeholder" style="background: linear-gradient(135deg, #8B1A1A, #C4862B);">🌴</div>
+        <div class="drink-body">
+          <div class="drink-name" style="color: var(--dark);">Fresh Palm Wine</div>
+          <p class="drink-desc" style="color: var(--text-muted);">Freshly tapped sweet palm wine, served chilled. Lightly effervescent, mildly alcoholic, and deeply traditional. Best with suya or asun.</p>
+          <div class="drink-footer">
+            <div class="card-tags"><span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Traditional</span></div>
+            <div class="drink-price">₦1,800</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drink-card" style="background: var(--card-bg); border-color: var(--border);">
+        <div class="drink-img-placeholder" style="background: linear-gradient(135deg, #1A237E, #3949AB);">☕</div>
+        <div class="drink-body">
+          <div class="drink-name" style="color: var(--dark);">Kunu Tsamiya</div>
+          <p class="drink-desc" style="color: var(--text-muted);">A refreshing fermented grain drink made with millet, tamarind (tsamiya), and spices. Tangy, earthy, and utterly unique. Served chilled or warm.</p>
+          <div class="drink-footer">
+            <div class="card-tags"><span class="tag tag-vegan"><i data-lucide="leaf" style="width:10px;height:10px;"></i> Vegan</span></div>
+            <div class="drink-price">₦1,300</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drink-card" style="background: var(--card-bg); border-color: var(--border);">
+        <div class="drink-img-placeholder" style="background: linear-gradient(135deg, #4A148C, #7B1FA2);">🫐</div>
+        <div class="drink-body">
+          <div class="drink-name" style="color: var(--dark);">Chapman</div>
+          <p class="drink-desc" style="color: var(--text-muted);">Nigeria's iconic party drink — Fanta, Sprite, cucumber, lemon, Angostura bitters, and a grenadine splash. Served tall with lots of ice. Pure nostalgia.</p>
+          <div class="drink-footer">
+            <div class="card-tags"><span class="tag tag-popular"><i data-lucide="star" style="width:10px;height:10px;"></i> Iconic</span><span class="tag tag-mocktail"><i data-lucide="coffee" style="width:10px;height:10px;"></i> Mocktail</span></div>
+            <div class="drink-price">₦1,000</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ọba's <span>Table</span></div>
+  <p>Authentic Nigerian Cuisine — Victoria Island, Lagos</p>
+  <p style="margin-top:0.3rem; font-size:0.8rem; color: rgba(250,243,227,0.35);">All prices are in Nigerian Naira (₦). Prices subject to change. Ask our staff about allergens.</p>
+  <div class="footer-links">
+    <a href="#" class="footer-link"><i data-lucide="phone" style="width:14px;height:14px;"></i> +234 812 345 6789</a>
+    <a href="#" class="footer-link"><i data-lucide="instagram" style="width:14px;height:14px;"></i> @obastable</a>
+    <a href="#" class="footer-link"><i data-lucide="clock" style="width:14px;height:14px;"></i> 11AM – 11PM Daily</a>
+    <a href="#" class="footer-link"><i data-lucide="map-pin" style="width:14px;height:14px;"></i> Victoria Island, Lagos</a>
+  </div>
+  <p style="margin-top:2rem; font-size:0.7rem; color:rgba(250,243,227,0.2);">© 2025 Ọba's Table. All rights reserved.</p>
+</footer>
+
+<script>
+  // Init Lucide icons
+  lucide.createIcons();
+
+  // Nav active state
+  function setActive(el) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Scroll-based nav highlight
+  const sections = ['starters', 'soups', 'mains', 'rice', 'grills', 'cocktails', 'mocktails'];
+  const navItems = document.querySelectorAll('.nav-item');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        const top = el.getBoundingClientRect().top;
+        if (top < 150) current = id;
+      }
+    });
+    navItems.forEach(item => {
+      item.classList.remove('active');
+      if (item.getAttribute('href') === '#' + current) {
+        item.classList.add('active');
+      }
+    });
+  }, { passive: true });
+
+  // Smooth card reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.menu-card, .drink-card, .specials-banner').forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(24px)';
+    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(card);
+  });
+</script>
+</body>
+</html>
